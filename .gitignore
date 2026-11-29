@@ -1,0 +1,16 @@
+# Compiled Java files
+*.class
+out/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# macOS files
+.DS_Store
+
+# Personal application data
+data/*.csv
+data/*.tmp
+

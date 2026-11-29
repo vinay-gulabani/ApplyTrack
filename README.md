@@ -87,7 +87,7 @@ ApplyTrack/
 - [x] Set up the project and development environment.
 - [x] Implement the JobApplication class.
 - [x] Implement application entry and display.
-- [ ] Implement status updates, searching, and filtering.
+- [x] Implement status updates, searching, and filtering.
 - [ ] Implement CSV storage and data persistence.
 - [ ] Improve input validation and error handling.
 - [ ] Complete MVP testing and documentation.

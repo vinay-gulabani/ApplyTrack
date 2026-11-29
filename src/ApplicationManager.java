@@ -1,6 +1,17 @@
+
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Locale;
 
+/**
+ * ApplyTrack - ApplicationManager
+ *
+ * Manages job application records, including creation,
+ * retrieval, status updates, searching, and filtering.
+ *
+ * @author Vinay Gulabani
+ * @version November 29, 2026
+ */
 public class ApplicationManager {
 
     private final ArrayList<JobApplication> applications;
@@ -44,5 +55,77 @@ public class ApplicationManager {
 
     public int getApplicationCount() {
         return applications.size();
+    }
+
+    public JobApplication findApplicationById(int id) {
+
+        for (JobApplication application : applications) {
+
+            if (application.getId() == id) {
+                return application;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean updateStatus(
+            int id, ApplicationStatus newStatus) {
+
+        JobApplication application = findApplicationById(id);
+
+        if (application == null || newStatus == null) {
+            return false;
+        }
+
+        application.setStatus(newStatus);
+
+        return true;
+    }
+
+    public ArrayList<JobApplication> searchApplications(
+            String keyword) {
+
+        ArrayList<JobApplication> results = new ArrayList<>();
+
+        if (keyword == null || keyword.isBlank()) {
+            return results;
+        }
+
+        // Normalize text so searches are case-insensitive.
+        String searchTerm =
+                keyword.trim().toLowerCase(Locale.ROOT);
+
+        for (JobApplication application : applications) {
+
+            String company = application.getCompanyName()
+                    .toLowerCase(Locale.ROOT);
+
+            String title = application.getJobTitle()
+                    .toLowerCase(Locale.ROOT);
+
+            if (company.contains(searchTerm)
+                    || title.contains(searchTerm)) {
+
+                results.add(application);
+            }
+        }
+
+        return results;
+    }
+
+    public ArrayList<JobApplication> filterByStatus(
+            ApplicationStatus status) {
+
+        ArrayList<JobApplication> results = new ArrayList<>();
+
+        for (JobApplication application : applications) {
+
+            if (application.getStatus() == status) {
+                results.add(application);
+            }
+        }
+
+        return results;
     }
 }

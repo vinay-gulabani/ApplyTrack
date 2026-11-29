@@ -1,7 +1,19 @@
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * ApplyTrack - Main
+ *
+ * Provides a command-line interface for creating,
+ * viewing, updating, searching, and filtering
+ * job and internship applications.
+ *
+ * @author Vinay Gulabani
+ * @version November 29, 2026
+ */
 public class Main {
 
     private final Scanner scanner;
@@ -47,6 +59,18 @@ public class Main {
                     break;
 
                 case "3":
+                    updateApplicationStatus();
+                    break;
+
+                case "4":
+                    searchApplications();
+                    break;
+
+                case "5":
+                    filterApplications();
+                    break;
+
+                case "6":
                     running = false;
                     System.out.println(
                             "Thank you for using ApplyTrack!");
@@ -66,7 +90,10 @@ public class Main {
         System.out.println("\n---------- MAIN MENU ----------");
         System.out.println("1. Add Job Application");
         System.out.println("2. View All Applications");
-        System.out.println("3. Exit");
+        System.out.println("3. Update Application Status");
+        System.out.println("4. Search Applications");
+        System.out.println("5. Filter Applications by Status");
+        System.out.println("6. Exit");
         System.out.print("\nEnter your choice: ");
     }
 
@@ -103,16 +130,96 @@ public class Main {
 
         System.out.println("\n--- All Job Applications ---");
 
+        displayApplications(manager.getApplications());
+    }
+
+    private void updateApplicationStatus() {
+
+        System.out.println("\n--- Update Application Status ---");
+
         if (manager.getApplicationCount() == 0) {
+            System.out.println("No applications available to update.");
+            return;
+        }
+
+        displayApplications(manager.getApplications());
+
+        int id = readPositiveInteger("Enter application ID: ");
+
+        JobApplication application =
+                manager.findApplicationById(id);
+
+        if (application == null) {
+            System.out.println("Application ID not found.");
+            return;
+        }
+
+        System.out.println("Company: "
+                + application.getCompanyName());
+
+        System.out.println("Job title: "
+                + application.getJobTitle());
+
+        System.out.println("Current status: "
+                + application.getStatus());
+
+        ApplicationStatus newStatus = readStatus();
+
+        if (manager.updateStatus(id, newStatus)) {
+
+            System.out.println(
+                    "\nApplication status updated successfully!");
+
+            System.out.println("New status: " + newStatus);
+
+        } else {
+
+            System.out.println("Unable to update application.");
+        }
+    }
+
+    private void searchApplications() {
+
+        System.out.println("\n--- Search Applications ---");
+
+        String keyword = readRequiredInput(
+                "Enter company name or job title: ");
+
+        ArrayList<JobApplication> results =
+                manager.searchApplications(keyword);
+
+        displayApplications(results);
+    }
+
+    private void filterApplications() {
+
+        System.out.println("\n--- Filter Applications ---");
+
+        ApplicationStatus status = readStatus();
+
+        ArrayList<JobApplication> results =
+                manager.filterByStatus(status);
+
+        System.out.println("\nApplications with status: " + status);
+
+        displayApplications(results);
+    }
+
+    private void displayApplications(
+            ArrayList<JobApplication> applications) {
+
+        if (applications.isEmpty()) {
+
             System.out.println("No applications found.");
             return;
         }
 
         System.out.println("Total applications: "
-                + manager.getApplicationCount());
+                + applications.size());
 
-        for (JobApplication application
-                : manager.getApplications()) {
+        // Reuse one display method for viewing, searching,
+        // filtering, and selecting applications to update.
+        for (JobApplication application : applications) {
 
             System.out.println("\n------------------------------");
             System.out.println(application);
@@ -134,6 +241,31 @@ public class Main {
             }
 
             System.out.println("This field cannot be empty.");
+        }
+    }
+
+    private int readPositiveInteger(String prompt) {
+
+        while (true) {
+
+            System.out.print(prompt);
+
+            String input = scanner.nextLine().trim();
+
+            try {
+
+                int number = Integer.parseInt(input);
+
+                if (number > 0) {
+                    return number;
+                }
+
+            } catch (NumberFormatException e) {
+                // Retry below when the input is not an integer.
+            }
+
+            System.out.println(
+                    "Please enter a positive whole number.");
         }
     }
 

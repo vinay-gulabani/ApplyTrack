@@ -33,11 +33,23 @@ The initial version of ApplyTrack will include:
 
 The following features are planned for future versions:
 
-- Application statistics and recruitment analytics.
 - Interview notes and recruiter contact information.
 - Follow-up reminders and deadline tracking.
 - Editing and deleting existing application records.
 - Exporting application summaries as CSV reports.
+
+## Additional Schedule Feature
+
+Application statistics and recruitment analytics:
+
+- Display the total number of job applications.
+- Calculate application counts by recruitment status.
+- Calculate the percentage of applications in each status.
+- Visualize the status distribution using text-based bars.
+- Handle empty application lists without division errors.
+
+This feature was developed on the `feature/statistics`
+branch after completing the original MVP.
 
 ## Tech Stack
 

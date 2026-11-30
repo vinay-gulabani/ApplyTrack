@@ -89,7 +89,7 @@ ApplyTrack/
 - [x] Implement application entry and display.
 - [x] Implement status updates, searching, and filtering.
 - [x] Implement CSV storage and data persistence.
-- [ ] Improve input validation and error handling.
+- [x] Improve input validation and error handling.
 - [ ] Complete MVP testing and documentation.
 
 ## Project Documentation

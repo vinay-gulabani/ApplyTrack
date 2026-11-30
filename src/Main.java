@@ -3,6 +3,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.NoSuchElementException;
 
 public class Main {
 
@@ -39,6 +42,7 @@ public class Main {
         }
     }
 
+
     public void run() {
 
         boolean running = true;
@@ -52,52 +56,64 @@ public class Main {
                 "Loaded " + manager.getApplicationCount()
                         + " saved application(s).");
 
-        while (running) {
+        try {
 
-            displayMenu();
+            while (running) {
 
-            if (!scanner.hasNextLine()) {
-                break;
+                displayMenu();
+
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
+
+                String choice = scanner.nextLine().trim();
+
+                switch (choice) {
+
+                    case "1":
+                        addApplication();
+                        break;
+
+                    case "2":
+                        viewApplications();
+                        break;
+
+                    case "3":
+                        updateApplicationStatus();
+                        break;
+
+                    case "4":
+                        searchApplications();
+                        break;
+
+                    case "5":
+                        filterApplications();
+                        break;
+
+                    case "6":
+                        running = false;
+                        break;
+
+                    default:
+                        System.out.println(
+                                "Invalid choice. Please try again.");
+                }
             }
 
-            String choice = scanner.nextLine().trim();
+        } catch (NoSuchElementException e) {
 
-            switch (choice) {
+            // An interrupted input should not crash the program.
+            System.out.println("\nInput ended unexpectedly.");
 
-                case "1":
-                    addApplication();
-                    break;
+        } finally {
 
-                case "2":
-                    viewApplications();
-                    break;
+            scanner.close();
 
-                case "3":
-                    updateApplicationStatus();
-                    break;
-
-                case "4":
-                    searchApplications();
-                    break;
-
-                case "5":
-                    filterApplications();
-                    break;
-
-                case "6":
-                    running = false;
-                    System.out.println(
-                            "Thank you for using ApplyTrack!");
-                    break;
-
-                default:
-                    System.out.println(
-                            "Invalid choice. Please try again.");
-            }
+            System.out.println(
+                    "\nThank you for using ApplyTrack!");
         }
-
-        scanner.close();
     }
+
     private boolean saveData() {
 
         try {
@@ -138,8 +154,7 @@ public class Main {
         String jobTitle = readRequiredInput("Job title: ");
         String location = readRequiredInput("Location: ");
 
-        System.out.print("Job posting link (optional): ");
-        String jobLink = scanner.nextLine().trim();
+        String jobLink = readJobLink();
 
         LocalDate applicationDate = readDate();
 
@@ -308,6 +323,44 @@ public class Main {
         }
     }
 
+
+    private String readJobLink() {
+
+        while (true) {
+
+            System.out.print("Job posting link (optional): ");
+
+            String input = scanner.nextLine().trim();
+
+            if (input.isEmpty()) {
+                return "";
+            }
+
+            try {
+
+                URI uri = new URI(input);
+
+                String scheme = uri.getScheme();
+
+                if (scheme != null
+                        && (scheme.equalsIgnoreCase("https")
+                        || scheme.equalsIgnoreCase("http"))
+                        && uri.getHost() != null) {
+
+                    return input;
+                }
+
+            } catch (URISyntaxException e) {
+                // Invalid links are handled by retrying below.
+            }
+
+            System.out.println(
+                    "Enter a valid HTTP or HTTPS link, "
+                            + "or leave the field blank.");
+        }
+    }
+
+
     private int readPositiveInteger(String prompt) {
 
         while (true) {
@@ -333,6 +386,7 @@ public class Main {
         }
     }
 
+
     private LocalDate readDate() {
 
         while (true) {
@@ -342,16 +396,26 @@ public class Main {
 
             String input = scanner.nextLine().trim();
 
+            if (!input.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+
+                System.out.println(
+                        "Invalid format. Please use YYYY-MM-DD.");
+
+                continue;
+            }
+
             try {
+
                 return LocalDate.parse(input);
 
             } catch (DateTimeParseException e) {
 
                 System.out.println(
-                        "Invalid date. Please use YYYY-MM-DD.");
+                        "Invalid calendar date. Please try again.");
             }
         }
     }
+
 
     private ApplicationStatus readStatus() {
 

@@ -3,15 +3,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/**
- * ApplyTrack - ApplicationManager
- *
- * Manages job application records, including creation,
- * retrieval, status updates, searching, and filtering.
- *
- * @author Vinay Gulabani
- * @version November 29, 2026
- */
+
 public class ApplicationManager {
 
     private final ArrayList<JobApplication> applications;
@@ -20,6 +12,35 @@ public class ApplicationManager {
     public ApplicationManager() {
         applications = new ArrayList<>();
         nextId = 1;
+    }
+
+    public ApplicationManager(
+            ArrayList<JobApplication> savedApplications) {
+
+        this();
+
+        applications.addAll(savedApplications);
+
+        // Continue assigning IDs after the largest saved ID
+        // instead of restarting the sequence at one.
+        for (JobApplication application : applications) {
+
+            if (application.getId() >= nextId) {
+
+                nextId = application.getId() + 1;
+            }
+        }
+    }
+
+    public boolean removeApplication(int id) {
+
+        JobApplication application = findApplicationById(id);
+
+        if (application == null) {
+            return false;
+        }
+
+        return applications.remove(application);
     }
 
     public JobApplication addApplication(

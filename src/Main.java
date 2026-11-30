@@ -1,32 +1,42 @@
-
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-/**
- * ApplyTrack - Main
- *
- * Provides a command-line interface for creating,
- * viewing, updating, searching, and filtering
- * job and internship applications.
- *
- * @author Vinay Gulabani
- * @version November 29, 2026
- */
 public class Main {
 
     private final Scanner scanner;
     private final ApplicationManager manager;
+    private final FileHandler fileHandler;
 
-    public Main() {
+    public Main() throws IOException {
+
+        fileHandler = new FileHandler("data/applications.csv");
+
+        manager = new ApplicationManager(
+                fileHandler.loadApplications());
+
         scanner = new Scanner(System.in);
-        manager = new ApplicationManager();
     }
 
     public static void main(String[] args) {
-        Main app = new Main();
-        app.run();
+
+        try {
+
+            Main app = new Main();
+            app.run();
+
+        } catch (IOException e) {
+
+            System.out.println(
+                    "Unable to load saved applications.");
+
+            System.out.println("Error: " + e.getMessage());
+
+            System.out.println(
+                    "Existing data has not been overwritten.");
+        }
     }
 
     public void run() {
@@ -37,6 +47,10 @@ public class Main {
         System.out.println("           APPLYTRACK");
         System.out.println("     Job Application Tracker");
         System.out.println("==================================");
+
+        System.out.println(
+                "Loaded " + manager.getApplicationCount()
+                        + " saved application(s).");
 
         while (running) {
 
@@ -84,6 +98,25 @@ public class Main {
 
         scanner.close();
     }
+    private boolean saveData() {
+
+        try {
+
+            fileHandler.saveApplications(
+                    manager.getApplications());
+
+            return true;
+
+        } catch (IOException e) {
+
+            System.out.println(
+                    "Unable to save application data.");
+
+            System.out.println("Error: " + e.getMessage());
+
+            return false;
+        }
+    }
 
     private void displayMenu() {
 
@@ -121,9 +154,22 @@ public class Main {
                 status
         );
 
-        System.out.println("\nApplication added successfully!");
-        System.out.println("Application ID: "
-                + application.getId());
+        if (saveData()) {
+
+            System.out.println(
+                    "\nApplication added successfully!");
+
+            System.out.println(
+                    "Application ID: " + application.getId());
+
+        } else {
+
+            // Undo the addition when persistent storage fails.
+            manager.removeApplication(application.getId());
+
+            System.out.println(
+                    "Application was not added because saving failed.");
+        }
     }
 
     private void viewApplications() {
@@ -138,7 +184,10 @@ public class Main {
         System.out.println("\n--- Update Application Status ---");
 
         if (manager.getApplicationCount() == 0) {
-            System.out.println("No applications available to update.");
+
+            System.out.println(
+                    "No applications available to update.");
+
             return;
         }
 
@@ -150,27 +199,42 @@ public class Main {
                 manager.findApplicationById(id);
 
         if (application == null) {
+
             System.out.println("Application ID not found.");
             return;
         }
 
-        System.out.println("Company: "
-                + application.getCompanyName());
+        System.out.println(
+                "Company: " + application.getCompanyName());
 
-        System.out.println("Job title: "
-                + application.getJobTitle());
+        System.out.println(
+                "Job title: " + application.getJobTitle());
 
-        System.out.println("Current status: "
-                + application.getStatus());
+        System.out.println(
+                "Current status: " + application.getStatus());
+
+        ApplicationStatus previousStatus =
+                application.getStatus();
 
         ApplicationStatus newStatus = readStatus();
 
         if (manager.updateStatus(id, newStatus)) {
 
-            System.out.println(
-                    "\nApplication status updated successfully!");
+            if (saveData()) {
 
-            System.out.println("New status: " + newStatus);
+                System.out.println(
+                        "\nApplication status updated successfully!");
+
+                System.out.println("New status: " + newStatus);
+
+            } else {
+
+                // Restore the previous status if saving fails.
+                manager.updateStatus(id, previousStatus);
+
+                System.out.println(
+                        "Status was not changed because saving failed.");
+            }
 
         } else {
 

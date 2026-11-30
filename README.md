@@ -90,7 +90,7 @@ ApplyTrack/
 - [x] Implement status updates, searching, and filtering.
 - [x] Implement CSV storage and data persistence.
 - [x] Improve input validation and error handling.
-- [ ] Complete MVP testing and documentation.
+- [x] Complete MVP testing and documentation.
 
 ## Project Documentation
 

@@ -393,7 +393,5 @@ Video demonstration: Coming soon.
 
 Vinay Gulabani
 
-Computer Science, Purdue University
-
-Developed as part of a university software development course project.
+Computer Science, JMHC, Purdue University
 

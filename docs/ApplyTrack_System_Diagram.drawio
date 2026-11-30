@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="wuyRaFpyJThgcgPX1BXd">
+    <mxGraphModel dx="1156" dy="794" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" background="#ffffff" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontFamily=Helvetica;" value="&lt;b&gt;ApplyTrack: System Architecture Diagram&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="600" x="300" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Enters commands&lt;br&gt;Views records and statistics" vertex="1">
+          <mxGeometry height="70" width="200" x="490" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;Main.java&lt;/b&gt;&lt;br&gt;CLI, menu navigation,&lt;br&gt;input validation, error handling" vertex="1">
+          <mxGeometry height="70" width="200" x="490" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="am" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;ApplicationManager.java&lt;/b&gt;&lt;br&gt;Add, retrieve, update,&lt;br&gt;search, filter, unique IDs" vertex="1">
+          <mxGeometry height="70" width="200" x="120" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="gLQGayecY4i7S7pzuFK6-3" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ja">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="494.6" y="458.9" />
+              <mxPoint x="320" y="458.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;FileHandler.java&lt;/b&gt;&lt;br&gt;CSV encode/parse, save/load,&lt;br&gt;temp files, safe replacement" vertex="1">
+          <mxGeometry height="70" width="200" x="490" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="gLQGayecY4i7S7pzuFK6-1" edge="1" parent="1" source="stats" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="ja">
+          <mxGeometry relative="1" x="-0.424" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="489.9" />
+              <mxPoint x="320" y="489.9" />
+            </Array>
+            <mxPoint x="694.57" y="545.08" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="stats" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;ApplicationStatistics.java&lt;/b&gt;&lt;br&gt;Counts, status percentages,&lt;br&gt;text charts, empty datasets" vertex="1">
+          <mxGeometry height="70" width="200" x="860" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ja" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;JobApplication.java&lt;/b&gt;&lt;br&gt;ID, company, title, location,&lt;br&gt;link, date, status" vertex="1">
+          <mxGeometry height="70" width="200" x="120" y="441" as="geometry" />
+        </mxCell>
+        <mxCell id="csv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;applications.csv&lt;/b&gt;&lt;br&gt;Persistent local storage&lt;br&gt;inside the data directory" vertex="1">
+          <mxGeometry height="70" width="200" x="490" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="as" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=13;" value="&lt;b&gt;ApplicationStatus.java&lt;/b&gt;&lt;br&gt;INTERESTED, APPLIED, INTERVIEW,&lt;br&gt;OFFER, REJECTED" vertex="1">
+          <mxGeometry height="70" width="200" x="120" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="main" value="User input">
+          <mxGeometry relative="1" x="0.046" y="-36" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" target="user" value="Display results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="am" value="Application operations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="fh" value="Save and load requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="stats" value="Provide application records">
+          <mxGeometry relative="1" x="-0.0452" y="-23" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="am" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="ja" value="Manages records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="ja" value="Serialize and reconstruct">
+          <mxGeometry relative="1" x="-0.5679" y="86" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="stats" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="ja" value="Read current statuses">
+          <mxGeometry relative="1" x="-1" y="121" as="geometry">
+            <mxPoint x="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ja" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontFamily=Helvetica;fontSize=12;" target="as" value="Stores status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;startArrow=classic;fontFamily=Helvetica;fontSize=12;" target="csv" value="Read and write">
+          <mxGeometry relative="1" x="-0.1045" y="-47" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="200" x="860" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1" parent="1" style="rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=11;" value="User" vertex="1">
+          <mxGeometry height="22" width="200" x="860" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" parent="1" style="rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=11;" value="Interface / Application entry (Main.java)" vertex="1">
+          <mxGeometry height="22" width="200" x="860" y="652" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" parent="1" style="rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=11;" value="Application logic" vertex="1">
+          <mxGeometry height="22" width="200" x="860" y="679" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" parent="1" style="rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=11;" value="Data models" vertex="1">
+          <mxGeometry height="22" width="200" x="860" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="lg5" parent="1" style="rounded=1;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=11;" value="Persistent storage" vertex="1">
+          <mxGeometry height="22" width="200" x="860" y="733" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

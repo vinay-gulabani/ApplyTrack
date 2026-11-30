@@ -91,6 +91,10 @@ public class Main {
                         break;
 
                     case "6":
+                        displayStatistics();
+                        break;
+
+                    case "7":
                         running = false;
                         break;
 
@@ -142,9 +146,57 @@ public class Main {
         System.out.println("3. Update Application Status");
         System.out.println("4. Search Applications");
         System.out.println("5. Filter Applications by Status");
-        System.out.println("6. Exit");
+        System.out.println("6. Application Statistics");
+        System.out.println("7. Exit");
         System.out.print("\nEnter your choice: ");
     }
+
+    private void displayStatistics() {
+
+        System.out.println(
+                "\n========== APPLICATION STATISTICS ==========");
+
+        ApplicationStatistics statistics =
+                new ApplicationStatistics(
+                        manager.getApplications());
+
+        System.out.println(
+                "Total applications: "
+                        + statistics.getTotalApplications());
+
+        if (statistics.getTotalApplications() == 0) {
+
+            System.out.println(
+                    "Add applications to view recruitment statistics.");
+
+            return;
+        }
+
+        System.out.println();
+
+        System.out.printf(
+                "%-12s %8s %12s%n",
+                "STATUS", "COUNT", "PERCENTAGE");
+
+        System.out.println(
+                "--------------------------------------------");
+
+        for (ApplicationStatus status
+                : ApplicationStatus.values()) {
+
+            System.out.printf(
+                    "%-12s %8d %11.1f%%  %s%n",
+                    status,
+                    statistics.getCount(status),
+                    statistics.getPercentage(status),
+                    statistics.getBar(status)
+            );
+        }
+
+        System.out.println(
+                "--------------------------------------------");
+    }
+
 
     private void addApplication() {
 

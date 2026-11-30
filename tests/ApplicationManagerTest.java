@@ -1,15 +1,5 @@
-
 import java.time.LocalDate;
 
-/**
- * ApplyTrack - ApplicationManagerTest
- *
- * Tests application creation, retrieval, unique IDs,
- * status updates, searching, and filtering.
- *
- * @author Vinay Gulabani
- * @version November 29, 2026
- */
 public class ApplicationManagerTest {
 
     public static void main(String[] args) {

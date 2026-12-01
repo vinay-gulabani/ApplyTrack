@@ -387,7 +387,7 @@ generated locally and are not included in version control.
 
 ## Demo
 
-Video demonstration: [Coming soon.](https://youtu.be/e1FxPBJscWA)
+Video demonstration: (https://youtu.be/e1FxPBJscWA)
 
 ## Author
 
